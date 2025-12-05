@@ -1,0 +1,16 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: flask-http-scaledobject
+  namespace: flaskapp
+spec:
+  scaleTargetRef:
+    name: flask-hello        
+  minReplicaCount: 1
+  maxReplicaCount: 3
+  triggers:
+  - type: external
+    metadata:
+      scalerAddress: http://localhost:5000/scale-metric  
+      threshold: "10"  
+
